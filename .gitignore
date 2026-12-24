@@ -6,6 +6,9 @@ media/gif/
 # Runtime data — users, passkeys, per-user state, session secret
 data/
 
+# Local Ollama models from docker-compose.ollama.yml
+/ollama/
+
 # Local config
 .env
 

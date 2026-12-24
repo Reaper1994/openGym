@@ -2,6 +2,7 @@
 frontend/dist
 media
 data
+ollama
 .env
 .git
 *.log

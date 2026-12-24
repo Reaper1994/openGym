@@ -35,6 +35,19 @@ A model on your own LAN is the compatible endpoint with no key: point it at
 configuration. (On the server, that is. The phone app's own-key Coach takes `http://` only for
 an address on the home network; see [On the phone](#on-the-phone).)
 
+To run Ollama in the same Compose project, start the optional overlay and pull a model
+that fits the machine (`qwen2.5:3b` is the small-box example in
+[Performance on a small box](#performance-on-a-small-box)):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.ollama.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.ollama.yml exec ollama ollama pull qwen2.5:3b
+```
+
+The overlay names the service `ollama`, so **Find Ollama or LM Studio** finds it, and it
+sets `OLLAMA_KEEP_ALIVE=-1` and `OLLAMA_NUM_PARALLEL=1`. Coach requests then go to that
+container. Workouts still sync to this server as usual.
+
 Azure OpenAI is the compatible endpoint too: the base URL is
 `https://<resource>.openai.azure.com/openai/v1` (not the Responses URL with `?api-version=` the
 portal shows), the key is the resource's API key, and the model is your deployment's name.
